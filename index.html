@@ -151,7 +151,7 @@
 
   <section class="rules" aria-label="사용 원칙">
     <div class="rule"><b>① 과정안 없이도 수업이 돼요</b><span>웹 학습지는 『마음여행』 활동을 확장하거나 대체할 때 골라 써요.</span></div>
-    <div class="rule"><b>② 학생 기록은 이 기기에만</b><span>서버로 보내지 않아요. 공용 기기는 다 쓰면 「내 기록 지우기」를 눌러요.</span></div>
+    <div class="rule"><b>② 학생 기록은 이 기기에만</b><span>웹 학습지는 서버로 보내지 않아요. 공용 기기는 다 쓰면 「내 기록 지우기」를 눌러요.</span></div>
     <div class="rule"><b>③ 상담을 대신하지 않아요</b><span>정답·점수가 없어요. 위기 징후는 학교 학생지원 체계로 연결해요.</span></div>
   </section>
 
@@ -198,13 +198,20 @@
       </ul><div id="slide-list" class="sl-list"></div></div>
       <div class="tip-c"><b>🔗 함께 쓰는 기존 도구</b><ul>
         <li>5·6·7·13차시 카드 아래 「더 해 보기」는 2025~2026년에 따로 만든 기존 공개 도구로, 『마음여행』 학습지도 연구회 개발 자료도 아니에요.</li>
-        <li>새 창으로 열려요. 기존 도구도 학생 기록을 서버로 보내지 않아요.</li>
+        <li>새 창으로 열려요. 기존 도구도 학생 기록을 서버로 보내지 않아요. 13차시의 실시간 수업 도구는 「📡 실시간 수업 도구」 안내를 봐 주세요.</li>
+      </ul></div>
+      <div class="tip-c" id="live-tools"><b>📡 실시간 수업 도구 (선택)</b><ul>
+        <li><a href="https://plusiam.github.io/class-charter/" target="_blank" rel="noopener">우리 반 공동체 협약 ↗</a>: 학생이 수업 코드·QR로 들어와 의견을 보내고, 선생님이 고른 의견만 칠판 화면에 띄워 함께 학급 협약을 만들어요. 13차시 「함께 지키는 약속」 뒤에 이어 하기 좋아요.</li>
+        <li>선생님은 <strong>초대권</strong>을 받은 뒤 Google 계정으로 로그인해 수업을 만들어요. 학생은 로그인 없이 참여해요(한 수업 60명까지).</li>
+        <li>초대권 신청: <a href="mailto:yeohanki@gmail.com?subject=%5B%EB%A7%88%EC%9D%8C%EC%97%AC%ED%96%89%20%EA%B8%B8%EC%9E%A1%EC%9D%B4%5D%20%EC%9A%B0%EB%A6%AC%20%EB%B0%98%20%EA%B3%B5%EB%8F%99%EC%B2%B4%20%ED%98%91%EC%95%BD%20%EC%B4%88%EB%8C%80%EA%B6%8C%20%EC%8B%A0%EC%B2%AD">yeohanki@gmail.com</a></li>
+        <li>웹 학습지와 달리 학생 의견이 서버에 저장돼요. 수업이 끝나면 「수업 삭제」로 지울 수 있어요.</li>
+        <li>『마음여행』 학습지도 연구회 개발 자료도 아니에요.</li>
       </ul></div>
     </div>
   </section>
 
   <p class="authors">『마음여행』 집필: 한소연(1·17차시) · 이영미(2~4차시) · 이현주(5~7차시) · 김상일(8~10차시) · 신지수(11~13차시) · 여한기(14~16차시)<br>대구마음교육연구회 사회정서교육 교사연구회(2026) · 웹 학습지 제작: 룰루랄라 한기쌤</p>
-  <p class="credit">학생이 쓴 내용은 서버로 보내지 않습니다.</p>
+  <p class="credit">웹 학습지에 쓴 내용은 서버로 보내지 않습니다.</p>
 </main>
 
 <div class="bar">
@@ -275,6 +282,10 @@
     7:{name:'나만의 마음 비법 만들기', url:'https://plusiam.github.io/my-mind-card/'},
     13:{name:'우리 반 차터(공동체 협약) 만들기', url:'https://plusiam.github.io/charter-builder/'}
   };
+  // 더 해 보기(실시간): 선생님 로그인·초대권이 필요하고 학생 의견이 서버에 저장되는 도구. 조건은 선생님 안내 #live-tools
+  var LIVE = {
+    13:{name:'우리 반 공동체 협약', url:'https://plusiam.github.io/class-charter/'}
+  };
   // 같은 차시의 원고 자료 입력 보조(원고 활동지는 아니지만 원고 교사 참고자료를 그대로 옴김)
   var EXTRA = {
     6:{name:'🎮 활동 3 · 게임 프롬프트 만들기 →', url:'6/prompt.html', note:'원고 예시 프롬프트 빈칸 채우기 · 복사해 캔바 AI에'}
@@ -316,6 +327,15 @@
       var b = el('a', '', OLD[n].name + ' ↗'); b.href = OLD[n].url; b.target = '_blank'; b.rel = 'noopener'; m.appendChild(b);
       m.appendChild(el('small', '', ' (기존 공개 도구, 『마음여행』 학습지 아님)'));
       t.appendChild(m);
+    }
+    if(LIVE[n]){
+      var lv = el('p', 'more');
+      lv.appendChild(document.createTextNode('더 해 보기 · 실시간 · '));
+      var lb = el('a', '', LIVE[n].name + ' ↗'); lb.href = LIVE[n].url; lb.target = '_blank'; lb.rel = 'noopener'; lv.appendChild(lb);
+      var ls = el('small', '', ' (선생님 로그인·초대권 필요, 학생 의견 서버 저장 · ');
+      var la = el('a', '', '안내 ↓'); la.href = '#live-tools'; ls.appendChild(la); ls.appendChild(document.createTextNode(')'));
+      lv.appendChild(ls);
+      t.appendChild(lv);
     }
     c.appendChild(t);
     return c;
